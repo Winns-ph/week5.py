@@ -1,0 +1,75 @@
+# --------------------------
+# Assignment 1: Design Your Own Class 🏗️
+# --------------------------
+
+# Base class
+class Smartphone:
+    def __init__(self, brand, model, storage):
+        self.brand = brand
+        self.model = model
+        self.storage = storage
+    
+    def call(self, number):
+        print(f"{self.brand} {self.model} is calling {number}... 📞")
+    
+    def details(self):
+        print(f"Brand: {self.brand}, Model: {self.model}, Storage: {self.storage}GB")
+
+
+# Derived class (Inheritance)
+class Smartwatch(Smartphone):
+    def __init__(self, brand, model, storage, strap_color):
+        # Call parent constructor
+        super().__init__(brand, model, storage)
+        self.strap_color = strap_color
+    
+    def heart_rate_monitor(self):
+        print(f"{self.brand} {self.model} is checking heart rate ❤️")
+    
+    # Polymorphism: overriding details method
+    def details(self):
+        print(f"Smartwatch → Brand: {self.brand}, Model: {self.model}, Storage: {self.storage}GB, Strap Color: {self.strap_color}")
+
+
+# Example objects
+phone1 = Smartphone("Samsung", "Galaxy S21", 128)
+watch1 = Smartwatch("Apple", "Watch Series 7", 32, "Black")
+
+phone1.details()
+phone1.call("123-456-789")
+
+watch1.details()
+watch1.heart_rate_monitor()
+
+
+# --------------------------
+# Activity 2: Polymorphism Challenge 🎭
+# --------------------------
+
+class Animal:
+    def move(self):
+        print("This animal moves in some way.")
+
+class Dog(Animal):
+    def move(self):
+        print("Dog is running 🐕")
+
+class Bird(Animal):
+    def move(self):
+        print("Bird is flying 🕊️")
+
+class Fish(Animal):
+    def move(self):
+        print("Fish is swimming 🐟")
+
+
+# Example objects
+dog = Dog()
+bird = Bird()
+fish = Fish()
+
+animals = [dog, bird, fish]
+
+# Demonstrate polymorphism
+for animal in animals:
+    animal.move()
